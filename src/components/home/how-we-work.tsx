@@ -6,7 +6,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { SiteCta } from "@/components/ui/site-cta";
 import { GuideRailBlinks, GuideRuleBlink } from "@/components/ui/guide-blinks";
 import { SplitText } from "@/components/ui/split-text";
 import { useIsomorphicLayoutEffect } from "@/lib/use-isomorphic-layout-effect";
@@ -91,7 +90,6 @@ function StepPanel({ step, index }: { step: Step; index: number }) {
           <div className="min-w-0">
             <h3 className="m-0 text-[24px] leading-[32px] font-normal tracking-[-0.02em]">{step.title}</h3>
             <p className="mt-[12px] mb-0 text-[16px] leading-[24px] tracking-[-0.02em]">{step.body}</p>
-            <SiteCta href="#contact" className="mt-[32px]">Learn more</SiteCta>
           </div>
         </div>
       </div>

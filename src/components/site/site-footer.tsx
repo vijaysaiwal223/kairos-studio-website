@@ -6,8 +6,8 @@ import { FooterWordmark } from "./footer-wordmark";
 
 const NAVIGATION = [
   { label: "Home", href: "/" },
-  { label: "Portfolio", href: "/#project-gallery" },
-  { label: "Architects", href: "/#projects" },
+  { label: "Portfolio", href: "/#portfolio" },
+  { label: "Architects", href: "/architects" },
   { label: "About us", href: "/about-us" },
 ];
 
