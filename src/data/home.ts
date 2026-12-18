@@ -1,42 +1,42 @@
 /** Content for the active homepage sections. */
 
-/** Six process steps, paired with the Kairos process animations. */
+/** The six steps of the kai.ros Execution Model, paired with the Kairos process animations. */
 type Offering = { title: string; body: string; video: string; poster: string };
 
 export const OFFERINGS: Offering[] = [
   {
-    title: "Idea",
-    body: "We listen to your ambitions and extraordinary, study the site and define what the project could become.",
+    title: "Architect Onboarding",
+    body: "We curate and onboard world-class international architects into our collaborative ecosystem.",
     video: "/home/Kairos%20Process%20WebM/01_Kairos_Idea.webm",
     poster: "/home/Kairos%20Process%20WebM/01_Kairos_Idea.jpg",
   },
   {
-    title: "Strategy",
-    body: "We turn the brief into a clear direction and bring the right architects and specialists together.",
+    title: "Portfolio Curation",
+    body: "We showcase each architect's expertise and match design sensibilities with client aspirations.",
     video: "/home/Kairos%20Process%20WebM/02_Kairos_Strategy.webm",
     poster: "/home/Kairos%20Process%20WebM/02_Kairos_Strategy.jpg",
   },
   {
-    title: "Design",
-    body: "We shape the concept around its place, purpose and the people who will use it.",
+    title: "Project Matchmaking",
+    body: "We connect the right architect with the right project based on style, scale and vision.",
     video: "/home/Kairos%20Process%20WebM/03_Kairos_Design.webm",
     poster: "/home/Kairos%20Process%20WebM/03_Kairos_Design.jpg",
   },
   {
-    title: "Development",
-    body: "We coordinate drawings, details, approvals and technical input to make the design buildable.",
+    title: "Design Co-Creation",
+    body: "A collaborative design process that integrates local expertise.",
     video: "/home/Kairos%20Process%20WebM/04_Kairos_Development.webm",
     poster: "/home/Kairos%20Process%20WebM/04_Kairos_Development.jpg",
   },
   {
-    title: "Execution",
-    body: "We align the team, budget, procurement and site work as the project takes shape.",
+    title: "Execution & Delivery",
+    body: "We manage on-ground execution, quality control and timely project completion.",
     video: "/home/Kairos%20Process%20WebM/05_Kairos_Execution.webm",
     poster: "/home/Kairos%20Process%20WebM/05_Kairos_Execution.jpg",
   },
   {
-    title: "Delivery",
-    body: "We guide the final handover and help the finished space settle into use.",
+    title: "Global Showcase",
+    body: "We amplify project visibility and architect recognition through strategic marketing.",
     video: "/home/Kairos%20Process%20WebM/06_Kairos_Delivery.webm",
     poster: "/home/Kairos%20Process%20WebM/06_Kairos_Delivery.jpg",
   },
@@ -73,5 +73,42 @@ export const SERVICES = [
     heading: "A complete service shaped around your ambition.",
     body: "From the earliest conversation to final handover, we assemble the right expertise and guide the entire journey.",
     image: "/home/expertise/marketing.jpg",
+  },
+] as const;
+
+/** Project types from the original service offering section. */
+export const SERVICE_OFFERINGS = [
+  {
+    title: "Interior Design",
+    body: "Spaces shaped around the way people live, work and gather.",
+    image: "/home/expertise/interior-design.png",
+    outline: "/home/expertise/interior-design-outline.png",
+    imageAlt: "Bedroom with a lit headboard and floor-length curtains",
+  },
+  {
+    title: "Commercial Spaces",
+    body: "Places that express a business clearly and work for the people inside them.",
+    image: "/home/expertise/commercial-spaces.jpg",
+    outline: "/home/expertise/commercial-spaces-outline.png",
+    imageAlt: "Terracotta retail interior with skylights, garment rails and a stone display plinth",
+  },
+  {
+    title: "Residential Architecture",
+    body: "Homes responsive to their site and the rhythms of everyday life.",
+    image: "/home/expertise/residential-architecture.jpg",
+    outline: "/home/expertise/residential-architecture-outline.png",
+    imageAlt: "A long timber-roofed house on a concrete base, set among mature trees",
+  },
+  {
+    title: "Workplace Design",
+    body: "Offices and meeting rooms that help teams think, focus and work together.",
+    image: "/home/expertise/consulting.jpg",
+    imageAlt: "Dark boardroom with leather chairs beneath a glowing orange grid ceiling",
+  },
+  {
+    title: "Luxury Villas",
+    body: "Private homes set into their landscape, from first sketch to final detail.",
+    image: "/home/expertise/architecture.jpg",
+    imageAlt: "Modern white villa terraced into a hillside vineyard",
   },
 ] as const;

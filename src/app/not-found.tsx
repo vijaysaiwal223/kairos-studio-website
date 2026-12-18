@@ -10,7 +10,7 @@ export default function NotFound() {
       <h1 className="text-headline">This page does not exist.</h1>
       <p className="text-body opacity-70">
         The link may be out of date, or the project may have moved.{" "}
-        <Link href="/#project-gallery" className="underline underline-offset-4">
+        <Link href="/#portfolio" className="underline underline-offset-4">
           See our projects
         </Link>
         .

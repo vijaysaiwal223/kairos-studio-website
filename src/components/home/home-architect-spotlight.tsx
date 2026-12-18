@@ -3,6 +3,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 
 import { GuideRailBlinks, GuideRuleBlink } from "@/components/ui/guide-blinks";
@@ -20,6 +21,7 @@ const awards = [
 const architects = [
   {
     name: "ZZ Architects",
+    href: "/architects/zz-architects",
     description: "A long-standing firm founded in 1957 focusing on biophilic (nature-connected) architecture and urban planning.",
     background: "/home/architect-spotlight/background.png",
     backgroundAlt: "Coastal residence opening onto an ocean terrace",
@@ -27,6 +29,7 @@ const architects = [
   },
   {
     name: "Sanjay Puri Architects",
+    href: "/architects/sanjay-puri-architects",
     description: "Known for sustainable, contextual designs across educational, retail and residential spaces.",
     background: "/home/architect-spotlight/sanjay-background.png",
     backgroundAlt: "Architectural project by Sanjay Puri Architects",
@@ -34,6 +37,7 @@ const architects = [
   },
   {
     name: "ZZ Architects",
+    href: "/architects/zz-architects",
     description: "Creating bespoke architecture and interiors with a strong focus on craft, detail and the people who use each space.",
     background: "/home/architect-spotlight/zz-luxury-background.png",
     backgroundAlt: "Luxury architectural project by ZZ Architects",
@@ -131,6 +135,7 @@ export function HomeArchitectSpotlight() {
               </div>
 
               <article data-architect-card aria-label={architect.name} className={`relative grid w-[434px] max-w-[calc(100%-32px)] place-items-center border border-white/20 bg-[#343434]/30 p-[16px] text-[#171717] shadow-[0_18px_60px_#0004] max-[480px]:p-[10px] ${index ? "invisible opacity-0 motion-reduce:visible motion-reduce:opacity-100" : ""}`} style={{ zIndex: index + 10 }}>
+                <Link href={architect.href} aria-label={`View ${architect.name}'s profile`} className="absolute inset-0 z-20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF9152]" />
                 <div className="w-full rounded-[12px] bg-white p-[8px] text-center shadow-[0_12px_30px_#0002]">
                   <div className="flex h-[164px] flex-col items-center justify-start pt-[10px] max-[480px]:h-[150px]">
                     <h3 className="text-[20px] leading-[28px] font-medium tracking-[-0.02em]">{architect.name}</h3>

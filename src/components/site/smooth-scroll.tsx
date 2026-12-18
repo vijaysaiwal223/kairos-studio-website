@@ -69,6 +69,38 @@ export function SmoothScroll() {
   }, []);
 
   useIsomorphicLayoutEffect(() => {
+    // ScrollTrigger measures every start/end once and only re-measures on a
+    // window resize. If anything above a pinned section changes height later
+    // (late fonts, content, a hot reload in development) those positions go
+    // stale and the pin fires early, snapping its section to the top. Watch the
+    // page's height and re-measure once it settles. The height is re-read
+    // after each refresh, because refreshing resizes pin spacers itself and
+    // must not set off another round.
+    let settledHeight = document.body.scrollHeight;
+    let timer: number | undefined;
+
+    const observer = new ResizeObserver(() => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (document.body.scrollHeight === settledHeight) return;
+        // Triggers refresh in creation order, but a section remounted later
+        // (hot reload, a lazily mounted section) can sit above older ones.
+        // Sort by page position first so every pin's spacer is in place
+        // before the pins below it are measured.
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
+        settledHeight = document.body.scrollHeight;
+      }, 150);
+    });
+    observer.observe(document.body);
+
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [pathname]);
+
+  useIsomorphicLayoutEffect(() => {
     // Next 16 can preserve scroll position across routes when the next page is
     // tall enough. Content pages should open at their own beginning. Reset both
     // native scrolling and Lenis before the new route paints, then repeat once

@@ -3,6 +3,7 @@
 import gsap from "gsap";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -10,8 +11,8 @@ import { useIsomorphicLayoutEffect } from "@/lib/use-isomorphic-layout-effect";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Portfolio", href: "/#project-gallery" },
-  { label: "Architects", href: "/#projects" },
+  { label: "Portfolio", href: "/#portfolio" },
+  { label: "Architects", href: "/architects" },
   { label: "About us", href: "/about-us" },
 ];
 
@@ -33,6 +34,7 @@ function NavCorners() {
 }
 
 export function SiteNav() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
@@ -46,11 +48,22 @@ export function SiteNav() {
     const footer = document.querySelector("footer");
     if (!footer) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      setFooterVisible(entry.isIntersecting);
-    });
-    observer.observe(footer);
-    return () => observer.disconnect();
+    let observer: IntersectionObserver;
+    const observeFooter = () => {
+      observer?.disconnect();
+      const navHeightFromBottom = window.innerWidth <= 700 ? 72 : 96;
+      observer = new IntersectionObserver(([entry]) => {
+        setFooterVisible(entry.isIntersecting);
+      }, { rootMargin: `0px 0px -${navHeightFromBottom}px 0px` });
+      observer.observe(footer);
+    };
+
+    observeFooter();
+    window.addEventListener("resize", observeFooter);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", observeFooter);
+    };
   }, []);
 
   const closeMenu = () => {
@@ -149,6 +162,15 @@ export function SiteNav() {
   }, [open]);
 
   const expanded = open && !closing;
+  const pageContext = pathname.startsWith("/architects/")
+    ? { label: "Architect", href: "/architects" }
+    : pathname === "/architects"
+      ? { label: "Architects", href: "/architects" }
+      : pathname.startsWith("/projects/")
+        ? { label: "Project", href: "/#portfolio" }
+        : pathname === "/about-us"
+          ? { label: "About us", href: "/about-us" }
+          : { label: "Home", href: "/" };
 
   return (
     <>
@@ -158,7 +180,7 @@ export function SiteNav() {
         </span>}
         <NavCorners />
         <Image src="/home/hero/header-mark.png" width={40} height={40} alt="" className={"absolute top-[8px] left-[16px] h-[40px] w-[40px] object-contain transition-opacity duration-150 ease-linear motion-reduce:duration-0 " + (expanded ? "pointer-events-none opacity-0" : "opacity-100")} />
-        <Link href="/" tabIndex={open ? -1 : undefined} aria-hidden={open} className={"absolute top-[16px] left-1/2 -translate-x-1/2 text-[16px] leading-[24px] tracking-[1px] uppercase transition-opacity duration-150 ease-linear motion-reduce:duration-0 " + (expanded ? "pointer-events-none opacity-0" : "opacity-100")}>Home</Link>
+        <Link href={pageContext.href} tabIndex={open ? -1 : undefined} aria-hidden={open} className={"absolute top-[16px] left-1/2 -translate-x-1/2 text-[16px] leading-[24px] tracking-[1px] uppercase transition-opacity duration-150 ease-linear motion-reduce:duration-0 " + (expanded ? "pointer-events-none opacity-0" : "opacity-100")}>{pageContext.label}</Link>
         <button
           ref={buttonRef}
           type="button"

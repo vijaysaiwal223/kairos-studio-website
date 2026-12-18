@@ -145,7 +145,7 @@ export function ProjectGallery() {
   return (
     <section id="project-gallery" aria-labelledby="project-gallery-title" className="relative bg-[#1a1a1a] px-[40px] font-[family-name:var(--font-geist)] text-white max-[700px]:px-[20px]">
       <GuideRailBlinks />
-      <div className="overflow-hidden border-x border-white/10">
+      <div className="overflow-hidden border-x border-b border-white/10">
         <div className="relative flex items-center justify-center border-b border-white/10 px-[20px] py-[40px] text-center">
           <GuideRuleBlink className="right-0 bottom-0 left-0 z-[3]" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-[660px] -translate-x-1/2 border-x border-white/10 max-[700px]:hidden" />

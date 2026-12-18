@@ -1,13 +1,99 @@
+"use client";
+
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import { useRef } from "react";
 
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { GuideRailBlinks, GuideRuleBlink } from "@/components/ui/guide-blinks";
-import { SplitText } from "@/components/ui/split-text";
+import { useIsomorphicLayoutEffect } from "@/lib/use-isomorphic-layout-effect";
+
+/** The two states the section moves through as it is scrolled. */
+const STATES = [
+  {
+    label: "kai.ros stands for",
+    heading: "Better spaces begin with the right people.",
+    body: "We connect your vision with the right architects and specialists, then guide every decision with clarity and care — from the first conversation to the finished space.",
+  },
+  {
+    label: "Vision",
+    heading: "Many minds. One shared vision.",
+    body: "We believe better spaces emerge when the right ideas, people and expertise come together around one shared vision.",
+  },
+] as const;
+
+/** Each word sits in its own clipping mask so it can rise in and out of view. */
+function MaskedWords({ text, group }: { text: string; group: number }) {
+  return text.split(" ").map((word, index) => (
+    <span key={`${word}-${index}`}>
+      {index > 0 && " "}
+      <span className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-top">
+        <span data-heading-word={group} className="inline-block will-change-transform">{word}</span>
+      </span>
+    </span>
+  ));
+}
 
 /** Figma 87:2341 — the gridded statement directly below the home hero. */
 export function StandsFor() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const first = section.querySelectorAll<HTMLElement>('[data-heading-word="0"]');
+    const second = section.querySelectorAll<HTMLElement>('[data-heading-word="1"]');
+    const [firstLabel, secondLabel] = section.querySelectorAll<HTMLElement>("[data-state-label]");
+    const [firstBody, secondBody] = section.querySelectorAll<HTMLElement>("[data-state-body]");
+    const media = gsap.matchMedia();
+
+    // Hold the section at the centre of the screen and let the scroll swap
+    // the first state for the second: label, heading (word by word) and body.
+    media.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.set(second, { yPercent: 110 });
+      gsap.set([secondLabel, secondBody], { autoAlpha: 0, y: 12 });
+      gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: section,
+          start: "center center",
+          end: () => `+=${window.innerHeight * 0.9}`,
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      })
+        .to({}, { duration: 0.15 })
+        .to(first, { yPercent: -110, duration: 0.5, stagger: 0.04 }, "swap")
+        .to([firstLabel, firstBody], { autoAlpha: 0, y: -12, duration: 0.35 }, "swap")
+        .to(second, { yPercent: 0, duration: 0.5, stagger: 0.04 }, "swap+=0.45")
+        .to([secondLabel, secondBody], { autoAlpha: 1, y: 0, duration: 0.35 }, "swap+=0.55")
+        .to({}, { duration: 0.2 });
+    });
+
+    // Phones scroll natively, where pinning stutters: swap as the section
+    // passes through the middle of the screen instead.
+    media.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.set(second, { yPercent: 110 });
+      gsap.set([secondLabel, secondBody], { autoAlpha: 0, y: 12 });
+      gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: { trigger: section, start: "center 65%", end: "center 25%", scrub: 0.5 },
+      })
+        .to(first, { yPercent: -110, duration: 0.5, stagger: 0.04 }, "swap")
+        .to([firstLabel, firstBody], { autoAlpha: 0, y: -12, duration: 0.35 }, "swap")
+        .to(second, { yPercent: 0, duration: 0.5, stagger: 0.04 }, "swap+=0.45")
+        .to([secondLabel, secondBody], { autoAlpha: 1, y: 0, duration: 0.35 }, "swap+=0.55");
+    });
+
+    return () => media.revert();
+  }, []);
+
   return (
-    <section id="stands-for" className="stands-for [--stands-for-line:rgb(255_255_255_/_10%)] [--stands-for-inner-edge:min(330px,_30vw)] [position:relative] [display:grid] [min-height:900px] [overflow:hidden] [place-items:center] [background:#1a1a1a] [color:#fff] [font-family:var(--font-geist),_sans-serif] [&_.stands-for-eyebrow]:[padding:6px_10px] [&_.stands-for-eyebrow]:[backdrop-filter:blur(20px)] max-[700px]:[--stands-for-inner-edge:30vw] max-[700px]:[min-height:720px]" aria-labelledby="stands-for-heading">
+    <section ref={sectionRef} id="stands-for" className="stands-for [--stands-for-line:rgb(255_255_255_/_10%)] [--stands-for-inner-edge:min(330px,_30vw)] [position:relative] [display:grid] [min-height:900px] [overflow:hidden] [place-items:center] [background:#1a1a1a] [color:#fff] [font-family:var(--font-geist),_sans-serif] [&_.stands-for-eyebrow]:[padding:6px_10px] [&_.stands-for-eyebrow]:[backdrop-filter:blur(20px)] max-[700px]:[--stands-for-inner-edge:30vw] max-[700px]:[min-height:720px]" aria-labelledby="stands-for-heading">
       <GuideRailBlinks />
       <GuideRuleBlink className="top-[40px] right-0 left-0 z-[5]" />
       <div className="stands-for-grid [position:absolute] [inset:0] [pointer-events:none]" aria-hidden="true">
@@ -47,11 +133,25 @@ export function StandsFor() {
 
       <div className="stands-for-content [position:relative] [z-index:1] [display:flex] [width:min(500px,_calc(100%_-_40px))] [flex-direction:column] [align-items:center] [gap:12px] [text-align:center] [&_>_img]:[display:block] [&_>_img]:[width:64px] [&_>_img]:[height:64px] [&_h2]:[margin:0] [&_h2]:[font-size:48px] [&_h2]:[font-weight:400] [&_h2]:[line-height:64px] [&_h2]:[letter-spacing:-0.02em] [&_h2]:[text-wrap:balance] [&_>_p:last-child]:[margin:0] [&_>_p:last-child]:[font-size:16px] [&_>_p:last-child]:[line-height:24px] [&_>_p:last-child]:[text-wrap:pretty] max-[700px]:[&_h2]:[font-size:clamp(32px,_8vw,_48px)] max-[700px]:[&_h2]:[line-height:1.2]">
         <Image src="/home/hero/header-mark.png" alt="" width={64} height={64} />
-        <Eyebrow className="stands-for-eyebrow">kai.ros stands for</Eyebrow>
-        <SplitText tag="h2" id="stands-for-heading">Better spaces begin with the right people.</SplitText>
-        <p>
-          We connect your vision with the right architects and specialists, then guide every decision with clarity and care — from the first conversation to the finished space.
-        </p>
+        <div className="grid justify-items-center motion-safe:[&>*]:[grid-area:1/1] motion-reduce:gap-[12px]">
+          {STATES.map((state) => (
+            <div key={state.label} data-state-label>
+              <Eyebrow className="stands-for-eyebrow">{state.label}</Eyebrow>
+            </div>
+          ))}
+        </div>
+        <div className="grid w-full motion-safe:[&>h2]:[grid-area:1/1]">
+          {STATES.map((state, index) => (
+            <h2 key={state.heading} id={index ? undefined : "stands-for-heading"}>
+              <MaskedWords text={state.heading} group={index} />
+            </h2>
+          ))}
+        </div>
+        <div className="grid w-full motion-safe:[&>p]:[grid-area:1/1] motion-reduce:gap-[12px]">
+          {STATES.map((state) => (
+            <p key={state.body} data-state-body className="m-0 self-start text-[16px] leading-[24px] text-pretty">{state.body}</p>
+          ))}
+        </div>
       </div>
     </section>
   );

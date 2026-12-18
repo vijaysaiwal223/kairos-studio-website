@@ -8,7 +8,6 @@ import { useRef, useState } from "react";
 import { SERVICES } from "@/data/home";
 import { getSmoothScroll } from "@/lib/smooth-scroll";
 import { useIsomorphicLayoutEffect } from "@/lib/use-isomorphic-layout-effect";
-import { SiteCta } from "@/components/ui/site-cta";
 import { GuideRailBlinks, GuideRuleBlink } from "@/components/ui/guide-blinks";
 import { SplitText } from "@/components/ui/split-text";
 import { ServiceImageEffect } from "./service-image-effect";
@@ -148,7 +147,6 @@ export function ServiceCards() {
                 <div className="service-section-details [animation:service-details-enter_180ms_linear_both] [&_h3]:[margin:0] [&_h3]:[font-size:24px] [&_h3]:[font-weight:400] [&_h3]:[line-height:32px] [&_h3]:[letter-spacing:-0.02em] [&_p]:[margin:12px_0_0] [&_p]:[font-size:16px] [&_p]:[line-height:24px] [&_p]:[letter-spacing:-0.02em] [&_.site-cta]:[margin-top:32px] max-[767px]:[&_h3]:[font-size:26px] max-[767px]:[&_h3]:[line-height:32px] max-[767px]:[&_p]:[margin-top:16px] max-[767px]:[&_p]:[font-size:16px] max-[767px]:[&_p]:[line-height:24px] max-[767px]:[&_.site-cta]:[margin-top:28px] motion-reduce:[animation:none]" key={activeService.title}>
                   <h3>{activeService.heading}</h3>
                   <p>{activeService.body}</p>
-                  <SiteCta href="#contact">Learn more</SiteCta>
                 </div>
               </div>
 
